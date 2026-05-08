@@ -40,7 +40,7 @@ export const ooDesign: Lesson = {
     },
     {
       heading: 'Command Query Separation (CQS)',
-      body: `**A method either changes state OR returns data — never both.**\n\nCommands perform an action and return void. Queries return data and have no side effects. This separation makes code dramatically easier to reason about — you can call a query any number of times without fear of changing program state.\n\nThe classic violation is \`pop()` on a stack (removes and returns). CQS would split this into \`peek()\` (query) and \`remove()\` (command). Many practical systems bend this rule for performance, but understanding the trade-off is essential.`,
+      body: `**A method either changes state OR returns data — never both.**\n\nCommands perform an action and return void. Queries return data and have no side effects. This separation makes code dramatically easier to reason about — you can call a query any number of times without fear of changing program state.\n\nThe classic violation is \`pop()\` on a stack (removes and returns). CQS would split this into \`peek()\` (query) and \`remove()\` (command). Many practical systems bend this rule for performance, but understanding the trade-off is essential.`,
     },
     {
       heading: 'Principle of Least Astonishment (POLA)',

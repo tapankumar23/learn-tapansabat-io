@@ -72,7 +72,7 @@ export const dsaClusters: TrackCluster[] = [
 
 export const dsaTrack: Track = {
   slug: 'dsa',
-  title: 'Data Structures & Algorithms',
+  title: 'Problem Solving',
   tagline: '21 patterns, from sliding window to design-ish — every topic that appears in MANG interviews.',
   lessons: [
     slidingWindow,
