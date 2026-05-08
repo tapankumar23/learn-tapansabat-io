@@ -32,8 +32,8 @@ export function LessonPage({ lesson, trackLabel, trackPath, lessonBasePath }: Le
         </div>
       )}
 
-      {lesson.sections.map((section) => (
-        <SectionBlock key={section.heading} section={section} />
+      {lesson.sections.map((section, i) => (
+        <SectionBlock key={i} section={section} />
       ))}
 
       <div className="flex justify-between pt-8 mt-8 border-t border-border">
