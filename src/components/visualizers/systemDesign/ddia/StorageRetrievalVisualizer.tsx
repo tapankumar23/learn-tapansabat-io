@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { appendArrowMarker, COLORS } from './ddiaUtils'
 
 // Steps animate LSM-Tree vs B-Tree write path
 // LSM mode:
@@ -35,12 +36,12 @@ const BTREE_DESCRIPTIONS: Record<number, string> = {
 }
 
 function drawLSM(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number, step: number) {
-  const ORANGE = '#fb923c'
-  const BLUE = '#58a6ff'
-  const AMBER = '#fbbf24'
-  const GREEN = '#3fb950'
-  const MUTED = '#8b949e'
-  const BORDER = '#30363d'
+  const ORANGE = COLORS.ORANGE
+  const BLUE = COLORS.BLUE
+  const AMBER = COLORS.AMBER
+  const GREEN = COLORS.GREEN
+  const MUTED = COLORS.MUTED
+  const BORDER = COLORS.BORDER
 
   // MemTable
   const memX = 20, memY = 20, memW = 130, memH = 40
@@ -125,11 +126,11 @@ function drawLSM(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: 
 }
 
 function drawBTree(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number, step: number) {
-  const VIOLET = '#a78bfa'
-  const ORANGE = '#fb923c'
-  const MUTED = '#8b949e'
-  const BORDER = '#30363d'
-  const GREEN = '#3fb950'
+  const VIOLET = COLORS.VIOLET
+  const ORANGE = COLORS.ORANGE
+  const MUTED = COLORS.MUTED
+  const BORDER = COLORS.BORDER
+  const GREEN = COLORS.GREEN
 
   interface BNode { x: number; y: number; label: string; isLeaf?: boolean }
 
@@ -213,14 +214,11 @@ export function StorageRetrievalVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 560
     const H = 210
 
-    const defs = svg.append('defs')
-    const marker = defs.append('marker')
-      .attr('id', 'arr').attr('markerWidth', 7).attr('markerHeight', 7)
-      .attr('refX', 5).attr('refY', 3).attr('orient', 'auto')
-    marker.append('polygon').attr('points', '0 0,5 3,0 6').attr('fill', '#58a6ff')
+    appendArrowMarker(svg, 'arr', COLORS.BLUE)
 
     if (engine === 'lsm') drawLSM(svg, W, H, step)
     else drawBTree(svg, W, H, step)
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step, engine])
 
   return (

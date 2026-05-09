@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './ddiaUtils'
 
 // Steps animate Raft consensus rounds
 // 0 - 5 nodes, all followers, no leader
@@ -49,13 +50,13 @@ export function DistributedProblemsVisualizer(_props: VisualizerProps) {
     const H = 260
     const frame = FRAMES[step] ?? FRAMES[0]
 
-    const ACCENT = '#34d399'
-    const AMBER = '#fbbf24'
-    const DANGER = '#f87171'
-    const MUTED = '#8b949e'
-    const BORDER = '#30363d'
-    const VIOLET = '#a78bfa'
-    const BLUE = '#58a6ff'
+    const ACCENT = COLORS.ACCENT_GREEN
+    const AMBER = COLORS.AMBER
+    const DANGER = COLORS.DANGER
+    const MUTED = COLORS.MUTED
+    const BORDER = COLORS.BORDER
+    const VIOLET = COLORS.VIOLET
+    const BLUE = COLORS.BLUE
 
     const n = 5
     const cx = W / 2, cy = H / 2 - 20
@@ -168,6 +169,7 @@ export function DistributedProblemsVisualizer(_props: VisualizerProps) {
         .attr('fill', MUTED).attr('font-size', 8).attr('text-anchor', 'start')
         .text(item.label)
     })
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   return (

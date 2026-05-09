@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './ddiaUtils'
 
 // Steps:
 // 0 - initial: show 3 servers + 1 client, normal state
@@ -44,12 +45,12 @@ export function ReliabilityScalabilityVisualizer(_props: VisualizerProps) {
 
     // Colors
     const BG_CARD = '#161b22'
-    const BORDER = '#30363d'
-    const ACCENT = '#58a6ff'
-    const MUTED = '#8b949e'
-    const SUCCESS = '#3fb950'
-    const DANGER = '#f87171'
-    const AMBER = '#fbbf24'
+    const BORDER = COLORS.BORDER
+    const ACCENT = COLORS.BLUE
+    const MUTED = COLORS.MUTED
+    const SUCCESS = COLORS.GREEN
+    const DANGER = COLORS.DANGER
+    const AMBER = COLORS.AMBER
 
     // Layout
     const clientX = 60, clientY = H / 2
@@ -197,6 +198,7 @@ export function ReliabilityScalabilityVisualizer(_props: VisualizerProps) {
         .attr('fill', MUTED).attr('font-size', 9).attr('font-family', 'Inter, sans-serif')
         .text(item.label)
     })
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   return (

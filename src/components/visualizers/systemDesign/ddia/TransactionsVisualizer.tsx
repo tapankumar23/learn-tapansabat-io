@@ -166,7 +166,8 @@ export function TransactionsVisualizer(_props: VisualizerProps) {
       .attr('text-anchor', 'middle').attr('fill', isolColor)
       .attr('font-size', 9).attr('font-family', 'JetBrains Mono, monospace')
       .text(scenario.isolation)
-  }, [step, mode, visibleOps])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
+  }, [step, mode])
 
   const modes: { key: AnomalyMode; label: string }[] = [
     { key: 'dirty-read', label: 'Dirty Read' },

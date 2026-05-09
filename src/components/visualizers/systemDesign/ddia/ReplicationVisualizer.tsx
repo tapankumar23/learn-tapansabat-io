@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { appendArrowMarker, COLORS } from './ddiaUtils'
 
 // Steps animate leader/follower replication with lag visualization
 // 0 - initial: leader + 2 followers, all in sync (lag = 0)
@@ -52,12 +53,12 @@ export function ReplicationVisualizer(_props: VisualizerProps) {
     const H = 240
     const frame = FRAMES[step] ?? FRAMES[0]
 
-    const ACCENT = '#58a6ff'
-    const GREEN = '#3fb950'
-    const DANGER = '#f87171'
-    const MUTED = '#8b949e'
-    const AMBER = '#fbbf24'
-    const VIOLET = '#a78bfa'
+    const ACCENT = COLORS.BLUE
+    const GREEN = COLORS.GREEN
+    const DANGER = COLORS.DANGER
+    const MUTED = COLORS.MUTED
+    const AMBER = COLORS.AMBER
+    const VIOLET = COLORS.VIOLET
 
     // Layout
     const leaderX = W / 2, leaderY = 45
@@ -153,11 +154,7 @@ export function ReplicationVisualizer(_props: VisualizerProps) {
     })
 
     // Arrow defs
-    const defs = svg.append('defs')
-    const marker = defs.append('marker')
-      .attr('id', 'replarr').attr('markerWidth', 7).attr('markerHeight', 7)
-      .attr('refX', 5).attr('refY', 3).attr('orient', 'auto')
-    marker.append('polygon').attr('points', '0 0,5 3,0 6').attr('fill', AMBER)
+    appendArrowMarker(svg, 'replarr', AMBER)
 
     // Step badge
     svg.append('text').attr('x', W / 2).attr('y', H - 6)
@@ -170,6 +167,7 @@ export function ReplicationVisualizer(_props: VisualizerProps) {
       .attr('text-anchor', 'middle').attr('fill', ACCENT)
       .attr('font-size', 10).attr('font-family', 'JetBrains Mono, monospace')
       .text(`Step ${step + 1}: ${frame.title}`)
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   return (

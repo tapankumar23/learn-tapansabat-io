@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './ddiaUtils'
 
 // Steps animate hash vs range partitioning across 4 shards
 // 0 - initial: 4 empty shards
@@ -81,12 +82,12 @@ export function PartitioningVisualizer(_props: VisualizerProps) {
     const H = 230
     const keys = keysForStep(step, mode)
 
-    const ACCENT = '#a78bfa'
-    const GREEN = '#3fb950'
-    const DANGER = '#f87171'
-    const MUTED = '#8b949e'
-    const AMBER = '#fbbf24'
-    const BORDER = '#30363d'
+    const ACCENT = COLORS.VIOLET
+    const GREEN = COLORS.GREEN
+    const DANGER = COLORS.DANGER
+    const MUTED = COLORS.MUTED
+    const AMBER = COLORS.AMBER
+    const BORDER = COLORS.BORDER
 
     const nShards = 4
     const shardW = (W - 40) / nShards - 10
@@ -163,6 +164,7 @@ export function PartitioningVisualizer(_props: VisualizerProps) {
     svg.append('text').attr('x', W / 2).attr('y', H - 4)
       .attr('text-anchor', 'middle').attr('fill', MUTED).attr('font-size', 10)
       .text(DESCRIPTIONS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step, mode])
 
   return (

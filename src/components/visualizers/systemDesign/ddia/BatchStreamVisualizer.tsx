@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { appendArrowMarker, COLORS } from './ddiaUtils'
 
 // Steps animate Lambda vs Kappa architecture data flow
 // 0 - data sources producing events
@@ -32,11 +33,11 @@ const DESCRIPTIONS: Record<ArchMode, Record<number, string>> = {
 interface Box { id: string; x: number; y: number; w: number; h: number; label: string; sublabel: string; color: string }
 
 function lambdaBoxes(W: number, H: number, step: number): { boxes: Box[]; edges: { from: string; to: string; label?: string }[] } {
-  const BLUE = '#58a6ff'
-  const ORANGE = '#fb923c'
-  const AMBER = '#fbbf24'
-  const GREEN = '#3fb950'
-  const VIOLET = '#a78bfa'
+  const BLUE = COLORS.BLUE
+  const ORANGE = COLORS.ORANGE
+  const AMBER = COLORS.AMBER
+  const GREEN = COLORS.GREEN
+  const VIOLET = COLORS.VIOLET
 
   const srcX = 20, srcY = H / 2 - 20
   const batchX = W * 0.35, batchY = 40
@@ -88,10 +89,10 @@ function lambdaBoxes(W: number, H: number, step: number): { boxes: Box[]; edges:
 }
 
 function kappaBoxes(W: number, H: number, step: number): { boxes: Box[]; edges: { from: string; to: string; label?: string }[] } {
-  const BLUE = '#58a6ff'
+  const BLUE = COLORS.BLUE
   const ACCENT = '#818cf8'
-  const GREEN = '#3fb950'
-  const VIOLET = '#a78bfa'
+  const GREEN = COLORS.GREEN
+  const VIOLET = COLORS.VIOLET
 
   const srcX = 20, srcY = H / 2 - 20
   const kafkaX = W * 0.28, kafkaY = H / 2 - 20
@@ -149,7 +150,7 @@ export function BatchStreamVisualizer(_props: VisualizerProps) {
 
     const W = svgRef.current.parentElement?.offsetWidth ?? 560
     const H = 200
-    const MUTED = '#8b949e'
+    const MUTED = COLORS.MUTED
 
     const { boxes, edges } = mode === 'lambda' ? lambdaBoxes(W, H, step) : kappaBoxes(W, H, step)
 
@@ -197,18 +198,15 @@ export function BatchStreamVisualizer(_props: VisualizerProps) {
     })
 
     // Arrow markers per box color
-    const defs = svg.append('defs')
     boxes.forEach(b => {
-      const marker = defs.append('marker')
-        .attr('id', `arr-${b.id}`).attr('markerWidth', 7).attr('markerHeight', 7)
-        .attr('refX', 5).attr('refY', 3).attr('orient', 'auto')
-      marker.append('polygon').attr('points', '0 0,5 3,0 6').attr('fill', b.color)
+      appendArrowMarker(svg, `arr-${b.id}`, b.color)
     })
 
     // Description
     svg.append('text').attr('x', W / 2).attr('y', H - 2)
       .attr('text-anchor', 'middle').attr('fill', MUTED).attr('font-size', 10)
       .text(DESCRIPTIONS[mode][step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step, mode])
 
   return (

@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { appendArrowMarker, COLORS } from './ddiaUtils'
 
 // Steps animate through 3 data models: relational, document, graph
 // 0 - show relational tables (users + positions + companies) with JOIN arrows
@@ -29,11 +30,11 @@ const DESCRIPTIONS: Record<number, string> = {
 }
 
 function drawRelational(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number) {
-  const ACCENT = '#58a6ff'
-  const AMBER = '#fbbf24'
-  const GREEN = '#3fb950'
-  const MUTED = '#8b949e'
-  const BORDER = '#30363d'
+  const ACCENT = COLORS.BLUE
+  const AMBER = COLORS.AMBER
+  const GREEN = COLORS.GREEN
+  const MUTED = COLORS.MUTED
+  const BORDER = COLORS.BORDER
 
   const tables = [
     { name: 'users', x: 20, color: ACCENT, cols: ['id', 'name'], rows: [['1', 'Alice'], ['2', 'Bob']] },
@@ -88,9 +89,9 @@ function drawRelational(svg: d3.Selection<SVGSVGElement, unknown, null, undefine
 }
 
 function drawDocument(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number) {
-  const ACCENT = '#f472b6'
-  const GREEN = '#3fb950'
-  const MUTED = '#8b949e'
+  const ACCENT = COLORS.PINK
+  const GREEN = COLORS.GREEN
+  const MUTED = COLORS.MUTED
   const docLines = [
     '{ "id": 1, "name": "Alice",',
     '  "positions": [',
@@ -118,10 +119,10 @@ function drawDocument(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>
 }
 
 function drawGraph(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number, showQuery: boolean) {
-  const PINK = '#f472b6'
-  const BLUE = '#58a6ff'
-  const GREEN = '#3fb950'
-  const MUTED = '#8b949e'
+  const PINK = COLORS.PINK
+  const BLUE = COLORS.BLUE
+  const GREEN = COLORS.GREEN
+  const MUTED = COLORS.MUTED
 
   const nodes = [
     { id: 'Alice', x: 100, y: 80, color: PINK, type: 'Person' },
@@ -141,7 +142,8 @@ function drawGraph(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W
   const nodeMap = new Map(nodes.map(n => [n.id, n]))
 
   edges.forEach(e => {
-    const a = nodeMap.get(e.from)!, b = nodeMap.get(e.to)!
+    const a = nodeMap.get(e.from), b = nodeMap.get(e.to)
+    if (!a || !b) return
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy)
     const x1 = a.x + dx / len * 22, y1 = a.y + dy / len * 22
     const x2 = b.x - dx / len * 22, y2 = b.y - dy / len * 22
@@ -197,15 +199,12 @@ export function DataModelsVisualizer(_props: VisualizerProps) {
     const H = 220
 
     // arrow marker for graph
-    const defs = svg.append('defs')
-    const marker = defs.append('marker')
-      .attr('id', 'garr').attr('markerWidth', 7).attr('markerHeight', 7)
-      .attr('refX', 5).attr('refY', 3).attr('orient', 'auto')
-    marker.append('polygon').attr('points', '0 0,5 3,0 6').attr('fill', '#30363d')
+    appendArrowMarker(svg, 'garr', COLORS.BORDER)
 
     if (activeModel === 'relational') drawRelational(svg, W, H)
     else if (activeModel === 'document') drawDocument(svg, W, H)
     else drawGraph(svg, W, H, step === 3)
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step, activeModel])
 
   const modelButtons: { key: ModelType; label: string }[] = [
