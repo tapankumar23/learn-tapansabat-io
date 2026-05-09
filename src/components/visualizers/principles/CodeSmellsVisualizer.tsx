@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendPanel, appendMonoText, appendText, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface SmellStep {
   name: string
@@ -120,34 +121,30 @@ export function CodeSmellsVisualizer(_props: VisualizerProps) {
     const sc = severityColor(cur.severity)
 
     // Code panel
-    svg.append('rect').attr('x', 8).attr('y', 40).attr('width', W - 16).attr('height', cur.lines.length * 18 + 16).attr('rx', 6)
-      .attr('fill', '#0d1117').attr('stroke', '#30363d')
+    appendPanel(svg, 8, 40, W - 16, cur.lines.length * 18 + 16, COLOR.panelBgDark, COLOR.panelBorder)
 
     cur.lines.forEach((line, i) => {
       const isSmelly = cur.highlights.includes(i)
       if (isSmelly) {
-        svg.append('rect').attr('x', 8).attr('y', 40 + i * 18 + 6).attr('width', W - 16).attr('height', 18)
-          .attr('fill', `rgba(${cur.severity === 'high' ? '248,113,113' : '245,158,11'},0.15)`)
+        appendPanel(
+          svg, 8, 40 + i * 18 + 6, W - 16, 18,
+          `rgba(${cur.severity === 'high' ? '248,113,113' : '245,158,11'},0.15)`,
+          'none',
+        )
       }
-      svg.append('text').attr('x', 20).attr('y', 40 + i * 18 + 19)
-        .attr('fill', isSmelly ? sc : '#8b949e').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(line)
+      appendMonoText(svg, 20, 40 + i * 18 + 19, isSmelly ? sc : COLOR.muted, FONT_SIZE.code, line)
     })
 
     // Header
     const headerY = 28
-    svg.append('text').attr('x', 8).attr('y', headerY).attr('fill', sc).attr('font-size', 13).attr('font-weight', 700)
-      .text(`${cur.icon}  ${cur.name}`)
-    svg.append('rect').attr('x', W - 80).attr('y', 12).attr('width', 72).attr('height', 18).attr('rx', 4)
-      .attr('fill', 'none').attr('stroke', sc)
-    svg.append('text').attr('x', W - 44).attr('y', 25).attr('text-anchor', 'middle').attr('fill', sc).attr('font-size', 10)
-      .text(`severity: ${cur.severity}`)
+    appendText(svg, 8, headerY, sc, FONT_SIZE.header, `${cur.icon}  ${cur.name}`, { fontWeight: 700 })
+    appendPanel(svg, W - 80, 12, 72, 18, 'none', sc, 4)
+    appendText(svg, W - 44, 25, sc, FONT_SIZE.small, `severity: ${cur.severity}`, { textAnchor: 'middle' })
 
     // Fix banner
     const fixY = 40 + cur.lines.length * 18 + 24
-    svg.append('rect').attr('x', 8).attr('y', fixY).attr('width', W - 16).attr('height', 26).attr('rx', 5)
-      .attr('fill', 'rgba(74,222,128,0.08)').attr('stroke', '#4ade80')
-    svg.append('text').attr('x', 16).attr('y', fixY + 17).attr('fill', '#4ade80').attr('font-size', 10).attr('font-family', 'JetBrains Mono')
-      .text(`✓ Fix: ${cur.fix}`)
+    appendPanel(svg, 8, fixY, W - 16, 26, COLOR.afterFill, COLOR.afterStroke, 5)
+    appendMonoText(svg, 16, fixY + 17, COLOR.afterStroke, FONT_SIZE.small, `✓ Fix: ${cur.fix}`)
   }, [step])
 
   return (

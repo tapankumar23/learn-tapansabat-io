@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendPanel, appendMonoText, appendText, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface RefactoringStep {
   pattern: string
@@ -128,42 +129,36 @@ export function RefactoringPatternsVisualizer(_props: VisualizerProps) {
     const codeTop = 50
 
     // Panel backgrounds
-    svg.append('rect').attr('x', leftX).attr('y', codeTop).attr('width', colW).attr('height', 180).attr('rx', 6)
-      .attr('fill', 'rgba(248,113,113,0.06)').attr('stroke', '#f87171')
-    svg.append('rect').attr('x', rightX).attr('y', codeTop).attr('width', colW).attr('height', 180).attr('rx', 6)
-      .attr('fill', 'rgba(74,222,128,0.06)').attr('stroke', '#4ade80')
+    appendPanel(svg, leftX, codeTop, colW, 180, 'rgba(248,113,113,0.06)', COLOR.beforeStroke)
+    appendPanel(svg, rightX, codeTop, colW, 180, 'rgba(74,222,128,0.06)', COLOR.afterStroke)
 
     // Labels
-    svg.append('text').attr('x', leftX + 6).attr('y', codeTop + 16).attr('fill', '#f87171').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text('BEFORE')
-    svg.append('text').attr('x', rightX + 6).attr('y', codeTop + 16).attr('fill', '#4ade80').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text('AFTER')
+    appendMonoText(svg, leftX + 6, codeTop + 16, COLOR.beforeStroke, FONT_SIZE.code, 'BEFORE')
+    appendMonoText(svg, rightX + 6, codeTop + 16, COLOR.afterStroke, FONT_SIZE.code, 'AFTER')
 
     // Lines
     cur.before.forEach((line, i) => {
       const isHL = cur.highlightBefore.includes(i)
       if (isHL) {
-        svg.append('rect').attr('x', leftX).attr('y', codeTop + 20 + i * 17).attr('width', colW).attr('height', 17)
-          .attr('fill', 'rgba(248,113,113,0.12)')
+        appendPanel(svg, leftX, codeTop + 20 + i * 17, colW, 17, 'rgba(248,113,113,0.12)', 'none')
       }
-      svg.append('text').attr('x', leftX + 6).attr('y', codeTop + 33 + i * 17).attr('fill', isHL ? '#f87171' : '#8b949e')
-        .attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(line)
+      appendMonoText(svg, leftX + 6, codeTop + 33 + i * 17, isHL ? COLOR.beforeStroke : COLOR.muted, FONT_SIZE.code, line)
     })
     cur.after.forEach((line, i) => {
       const isHL = cur.highlightAfter.includes(i)
       if (isHL) {
-        svg.append('rect').attr('x', rightX).attr('y', codeTop + 20 + i * 17).attr('width', colW).attr('height', 17)
-          .attr('fill', 'rgba(74,222,128,0.12)')
+        appendPanel(svg, rightX, codeTop + 20 + i * 17, colW, 17, 'rgba(74,222,128,0.12)', 'none')
       }
-      svg.append('text').attr('x', rightX + 6).attr('y', codeTop + 33 + i * 17).attr('fill', isHL ? '#4ade80' : '#8b949e')
-        .attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(line)
+      appendMonoText(svg, rightX + 6, codeTop + 33 + i * 17, isHL ? COLOR.afterStroke : COLOR.muted, FONT_SIZE.code, line)
     })
 
     // Arrow
-    svg.append('text').attr('x', W / 2).attr('y', codeTop + 90).attr('text-anchor', 'middle').attr('fill', cur.accent).attr('font-size', 20).text('⟹')
+    appendText(svg, W / 2, codeTop + 90, cur.accent, 20, '⟹', { textAnchor: 'middle' })
 
     // Header
-    svg.append('text').attr('x', 8).attr('y', 18).attr('fill', cur.accent).attr('font-size', 13).attr('font-weight', 700).text(cur.pattern)
-    svg.append('text').attr('x', 8).attr('y', 32).attr('fill', '#8b949e').attr('font-size', 10).text(cur.description)
-    svg.append('text').attr('x', W - 8).attr('y', 18).attr('text-anchor', 'end').attr('fill', '#8b949e').attr('font-size', 10).text(cur.phase)
+    appendText(svg, 8, 18, cur.accent, FONT_SIZE.header, cur.pattern, { fontWeight: 700 })
+    appendText(svg, 8, 32, COLOR.muted, FONT_SIZE.small, cur.description)
+    appendText(svg, W - 8, 18, COLOR.muted, FONT_SIZE.small, cur.phase, { textAnchor: 'end' })
   }, [step])
 
   return (

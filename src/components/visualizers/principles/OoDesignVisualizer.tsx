@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendArrowMarkers, appendText, renderNodeBox, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface OoStep {
   title: string
@@ -97,14 +98,10 @@ export function OoDesignVisualizer(_props: VisualizerProps) {
 
     const cur = STEPS[step]
 
-    // Arrow marker
-    const defs = svg.append('defs')
-    const types = ['inherits', 'implements', 'composes', 'uses'] as const
-    types.forEach((t) => {
-      defs.append('marker').attr('id', `arr-${t}`).attr('viewBox', '0 0 8 8').attr('refX', 8).attr('refY', 4)
-        .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
-        .append('path').attr('d', 'M0,0 L0,8 L8,4 z').attr('fill', edgeColor(t))
-    })
+    // Arrow markers
+    appendArrowMarkers(svg, (
+      ['inherits', 'implements', 'composes', 'uses'] as const
+    ).map((t) => ({ id: `arr-${t}`, fill: edgeColor(t) })))
 
     const nodeMap = new Map(cur.nodes.map((n) => [n.id, n]))
 
@@ -120,33 +117,16 @@ export function OoDesignVisualizer(_props: VisualizerProps) {
         .attr('stroke-dasharray', e.type === 'implements' || e.type === 'uses' ? '4 3' : 'none')
         .attr('marker-end', `url(#arr-${e.type})`)
       if (e.label) {
-        const mx = (from.x + to.x) / 2
-        const my = (from.y + to.y) / 2
-        svg.append('text').attr('x', mx).attr('y', my - 5).attr('text-anchor', 'middle')
-          .attr('fill', edgeColor(e.type)).attr('font-size', 9).text(e.label)
+        appendText(svg, (from.x + to.x) / 2, (from.y + to.y) / 2 - 5, edgeColor(e.type), FONT_SIZE.tiny, e.label, { textAnchor: 'middle' })
       }
     })
 
     // Nodes
-    cur.nodes.forEach((nd) => {
-      const lines = nd.label.split('\n')
-      const bh = 28 + (lines.length - 1) * 14
-      const bw = 120
-      svg.append('rect').attr('x', nd.x - bw / 2).attr('y', nd.y).attr('width', bw).attr('height', bh).attr('rx', 5)
-        .attr('fill', '#161b22').attr('stroke', nd.color)
-      if (nd.stereotype) {
-        svg.append('text').attr('x', nd.x).attr('y', nd.y + 12).attr('text-anchor', 'middle')
-          .attr('fill', '#8b949e').attr('font-size', 8).text(`«${nd.stereotype}»`)
-      }
-      lines.forEach((ln, li) => {
-        svg.append('text').attr('x', nd.x).attr('y', nd.y + (nd.stereotype ? 22 : 18) + li * 14)
-          .attr('text-anchor', 'middle').attr('fill', nd.color).attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(ln)
-      })
-    })
+    cur.nodes.forEach((nd) => renderNodeBox(svg, nd, 120))
 
     // Header
-    svg.append('text').attr('x', 8).attr('y', 16).attr('fill', '#e6edf3').attr('font-size', 14).attr('font-weight', 700).text(cur.title)
-    svg.append('text').attr('x', 8).attr('y', 28).attr('fill', '#8b949e').attr('font-size', 10).text(cur.subtitle)
+    appendText(svg, 8, 16, COLOR.codeFg, FONT_SIZE.headerLg, cur.title, { fontWeight: 700 })
+    appendText(svg, 8, 28, COLOR.muted, FONT_SIZE.small, cur.subtitle)
   }, [step])
 
   return (

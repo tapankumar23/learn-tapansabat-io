@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendArrowMarkers, appendMonoText, appendText, appendPanel, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface FlowNode {
   id: string
@@ -146,13 +147,11 @@ export function DefensiveAdvancedVisualizer(_props: VisualizerProps) {
 
     const cur = STEPS[step]
 
-    // Arrow markers
-    const defs = svg.append('defs')
-    ;(['ok', 'fail'] as const).forEach((k) => {
-      defs.append('marker').attr('id', `arr-${k}`).attr('viewBox', '0 0 8 8').attr('refX', 8).attr('refY', 4)
-        .attr('markerWidth', 5).attr('markerHeight', 5).attr('orient', 'auto')
-        .append('path').attr('d', 'M0,0 L0,8 L8,4 z').attr('fill', k === 'ok' ? '#4ade80' : '#f87171')
-    })
+    // Arrow markers (size 5 matches original visual)
+    appendArrowMarkers(svg, [
+      { id: 'arr-ok', fill: COLOR.afterStroke },
+      { id: 'arr-fail', fill: COLOR.beforeStroke },
+    ], 5)
 
     const nodeMap = new Map(cur.nodes.map((n) => [n.id, n]))
 
@@ -168,8 +167,7 @@ export function DefensiveAdvancedVisualizer(_props: VisualizerProps) {
         .attr('stroke', color).attr('stroke-width', 1.5)
         .attr('marker-end', `url(#arr-${e.ok ? 'ok' : 'fail'})`)
       if (e.label) {
-        svg.append('text').attr('x', (from.x + to.x) / 2).attr('y', (from.y + to.y) / 2 + 6)
-          .attr('text-anchor', 'middle').attr('fill', color).attr('font-size', 9).text(e.label)
+        appendText(svg, (from.x + to.x) / 2, (from.y + to.y) / 2 + 6, color, FONT_SIZE.tiny, e.label, { textAnchor: 'middle' })
       }
     })
 
@@ -183,20 +181,18 @@ export function DefensiveAdvancedVisualizer(_props: VisualizerProps) {
         const cx = nd.x, cy = nd.y + bh / 2
         const hw = bw / 2, hh = bh / 2
         svg.append('polygon').attr('points', `${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`)
-          .attr('fill', '#161b22').attr('stroke', nodeColor(nd.type))
+          .attr('fill', COLOR.panelBg).attr('stroke', nodeColor(nd.type))
       } else {
-        svg.append('rect').attr('x', nd.x - bw / 2).attr('y', nd.y).attr('width', bw).attr('height', bh).attr('rx', 5)
-          .attr('fill', '#161b22').attr('stroke', nodeColor(nd.type))
+        appendPanel(svg, nd.x - bw / 2, nd.y, bw, bh, COLOR.panelBg, nodeColor(nd.type), 5)
       }
       lines.forEach((ln, li) => {
-        svg.append('text').attr('x', nd.x).attr('y', nd.y + 18 + li * 13).attr('text-anchor', 'middle')
-          .attr('fill', nodeColor(nd.type)).attr('font-size', 10).attr('font-family', 'JetBrains Mono').text(ln)
+        appendMonoText(svg, nd.x, nd.y + 18 + li * 13, nodeColor(nd.type), FONT_SIZE.small, ln, { textAnchor: 'middle' })
       })
     })
 
     // Header
-    svg.append('text').attr('x', 8).attr('y', 14).attr('fill', '#34d399').attr('font-size', 12).attr('font-weight', 700).text(cur.title)
-    svg.append('text').attr('x', 8).attr('y', 26).attr('fill', '#8b949e').attr('font-size', 9.5).text(cur.subtitle)
+    appendText(svg, 8, 14, '#34d399', 12, cur.title, { fontWeight: 700 })
+    appendText(svg, 8, 26, COLOR.muted, 9.5, cur.subtitle)
   }, [step])
 
   return (

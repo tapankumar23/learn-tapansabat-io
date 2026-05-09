@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendArrowMarkers, appendText, renderNodeBox, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface SolidStep {
   letter: string
@@ -109,9 +110,7 @@ export function SolidPrinciplesVisualizer(_props: VisualizerProps) {
     const cur = STEPS[step]
 
     // Marker
-    svg.append('defs').append('marker').attr('id', 'arr').attr('viewBox', '0 0 8 8').attr('refX', 8).attr('refY', 4)
-      .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
-      .append('path').attr('d', 'M0,0 L0,8 L8,4 z').attr('fill', '#8b949e')
+    appendArrowMarkers(svg, [{ id: 'arr', fill: COLOR.muted }])
 
     // Draw edges
     cur.edges.forEach((e) => {
@@ -123,33 +122,22 @@ export function SolidPrinciplesVisualizer(_props: VisualizerProps) {
       svg.append('line')
         .attr('x1', from.x).attr('y1', from.y + 15)
         .attr('x2', to.x).attr('y2', to.y + 15)
-        .attr('stroke', '#8b949e').attr('stroke-width', 1.5)
+        .attr('stroke', COLOR.muted).attr('stroke-width', 1.5)
         .attr('stroke-dasharray', e.dashed ? '4 3' : 'none')
         .attr('marker-end', 'url(#arr)')
-      svg.append('text').attr('x', mx).attr('y', my - 4).attr('text-anchor', 'middle')
-        .attr('fill', '#8b949e').attr('font-size', 9).text(e.label)
+      appendText(svg, mx, my - 4, COLOR.muted, FONT_SIZE.tiny, e.label, { textAnchor: 'middle' })
     })
 
-    // Draw class boxes
-    cur.classes.forEach((cls) => {
-      const lines = cls.label.split('\n')
-      const bh = 30 + (lines.length - 1) * 14
-      const bw = 110
-      svg.append('rect').attr('x', cls.x - bw / 2).attr('y', cls.y).attr('width', bw).attr('height', bh).attr('rx', 5)
-        .attr('fill', '#161b22').attr('stroke', cls.color)
-      lines.forEach((ln, li) => {
-        svg.append('text').attr('x', cls.x).attr('y', cls.y + 20 + li * 14).attr('text-anchor', 'middle')
-          .attr('fill', cls.color).attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(ln)
-      })
-    })
+    // Draw class boxes — SOLID labels start at y+20, pass explicit offset
+    cur.classes.forEach((cls) => renderNodeBox(svg, cls, 110, 14, 20))
 
     // Letter badge
     svg.append('circle').attr('cx', 30).attr('cy', 30).attr('r', 20).attr('fill', '#f59e0b').attr('opacity', 0.15)
-    svg.append('text').attr('x', 30).attr('y', 36).attr('text-anchor', 'middle').attr('fill', '#f59e0b').attr('font-size', 20).attr('font-weight', 700).text(cur.letter)
+    appendText(svg, 30, 36, '#f59e0b', 20, cur.letter, { textAnchor: 'middle', fontWeight: 700 })
 
     // Title
-    svg.append('text').attr('x', 58).attr('y', 24).attr('fill', '#e6edf3').attr('font-size', 13).attr('font-weight', 600).text(cur.name)
-    svg.append('text').attr('x', 58).attr('y', 38).attr('fill', '#8b949e').attr('font-size', 10).text(cur.tagline)
+    appendText(svg, 58, 24, COLOR.codeFg, FONT_SIZE.header, cur.name, { fontWeight: 600 })
+    appendText(svg, 58, 38, COLOR.muted, FONT_SIZE.small, cur.tagline)
   }, [step])
 
   return (

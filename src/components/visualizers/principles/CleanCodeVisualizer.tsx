@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../useAnimationLoop'
 import { VisualizerControls } from '../VisualizerControls'
 import type { VisualizerProps } from '../visualizerRegistry'
+import { appendPanel, appendMonoText, appendText, COLOR, FONT_SIZE } from './renderingUtils'
 
 interface CodeStep {
   label: string
@@ -67,30 +68,32 @@ export function CleanCodeVisualizer(_props: VisualizerProps) {
     const rightX = colW + 32
 
     // Panel backgrounds
-    svg.append('rect').attr('x', leftX).attr('y', 8).attr('width', colW).attr('height', H - 40).attr('rx', 6)
-      .attr('fill', cur.highlight === 'before' || cur.highlight === 'both' ? 'rgba(248,113,113,0.08)' : '#161b22')
-      .attr('stroke', cur.highlight === 'before' || cur.highlight === 'both' ? '#f87171' : '#30363d')
-    svg.append('rect').attr('x', rightX).attr('y', 8).attr('width', colW).attr('height', H - 40).attr('rx', 6)
-      .attr('fill', cur.highlight === 'after' || cur.highlight === 'both' ? 'rgba(74,222,128,0.08)' : '#161b22')
-      .attr('stroke', cur.highlight === 'after' || cur.highlight === 'both' ? '#4ade80' : '#30363d')
+    appendPanel(svg, leftX, 8, colW, H - 40,
+      cur.highlight === 'before' || cur.highlight === 'both' ? COLOR.beforeFill : COLOR.panelBg,
+      cur.highlight === 'before' || cur.highlight === 'both' ? COLOR.beforeStroke : COLOR.panelBorder,
+    )
+    appendPanel(svg, rightX, 8, colW, H - 40,
+      cur.highlight === 'after' || cur.highlight === 'both' ? COLOR.afterFill : COLOR.panelBg,
+      cur.highlight === 'after' || cur.highlight === 'both' ? COLOR.afterStroke : COLOR.panelBorder,
+    )
 
     // Panel labels
-    svg.append('text').attr('x', leftX + 8).attr('y', 28).attr('fill', '#f87171').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text('BEFORE')
-    svg.append('text').attr('x', rightX + 8).attr('y', 28).attr('fill', '#4ade80').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text('AFTER')
+    appendMonoText(svg, leftX + 8, 28, COLOR.beforeStroke, FONT_SIZE.code, 'BEFORE')
+    appendMonoText(svg, rightX + 8, 28, COLOR.afterStroke, FONT_SIZE.code, 'AFTER')
 
     // Code lines
     cur.before.forEach((line, i) => {
-      svg.append('text').attr('x', leftX + 8).attr('y', 46 + i * 18).attr('fill', '#e6edf3').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(line)
+      appendMonoText(svg, leftX + 8, 46 + i * 18, COLOR.codeFg, FONT_SIZE.code, line)
     })
     cur.after.forEach((line, i) => {
-      svg.append('text').attr('x', rightX + 8).attr('y', 46 + i * 18).attr('fill', '#e6edf3').attr('font-size', 11).attr('font-family', 'JetBrains Mono').text(line)
+      appendMonoText(svg, rightX + 8, 46 + i * 18, COLOR.codeFg, FONT_SIZE.code, line)
     })
 
     // Arrow
-    svg.append('text').attr('x', W / 2).attr('y', H / 2 - 10).attr('text-anchor', 'middle').attr('fill', '#58a6ff').attr('font-size', 18).text('→')
+    appendText(svg, W / 2, H / 2 - 10, '#58a6ff', 18, '→', { textAnchor: 'middle' })
 
     // Bottom note
-    svg.append('text').attr('x', W / 2).attr('y', H - 16).attr('text-anchor', 'middle').attr('fill', '#8b949e').attr('font-size', 11).text(`[${step + 1}/${STEPS.length}] ${cur.label}: ${cur.note}`)
+    appendText(svg, W / 2, H - 16, COLOR.muted, FONT_SIZE.note, `[${step + 1}/${STEPS.length}] ${cur.label}: ${cur.note}`, { textAnchor: 'middle' })
   }, [step])
 
   return (
