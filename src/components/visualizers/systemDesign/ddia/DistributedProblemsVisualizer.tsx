@@ -56,7 +56,6 @@ export function DistributedProblemsVisualizer(_props: VisualizerProps) {
     const MUTED = COLORS.MUTED
     const BORDER = COLORS.BORDER
     const VIOLET = COLORS.VIOLET
-    const BLUE = COLORS.BLUE
 
     const n = 5
     const cx = W / 2, cy = H / 2 - 20
@@ -112,7 +111,7 @@ export function DistributedProblemsVisualizer(_props: VisualizerProps) {
       const isFaulted = frame.faultedNode === i
       const hasVote = frame.votes.includes(i)
 
-      let color = MUTED
+      let color: string = MUTED
       let fill = 'rgba(139,148,158,0.1)'
       let label = 'follower'
 

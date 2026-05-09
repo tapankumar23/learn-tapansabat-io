@@ -35,7 +35,6 @@ interface Box { id: string; x: number; y: number; w: number; h: number; label: s
 function lambdaBoxes(W: number, H: number, step: number): { boxes: Box[]; edges: { from: string; to: string; label?: string }[] } {
   const BLUE = COLORS.BLUE
   const ORANGE = COLORS.ORANGE
-  const AMBER = COLORS.AMBER
   const GREEN = COLORS.GREEN
   const VIOLET = COLORS.VIOLET
 
@@ -162,7 +161,7 @@ export function BatchStreamVisualizer(_props: VisualizerProps) {
       if (!from || !to) return
       const fx = from.x + from.w, fy = from.y + from.h / 2
       const tx = to.x, ty = to.y + to.h / 2
-      const mx = (fx + tx) / 2, my = (fy + ty) / 2
+      const mx = (fx + tx) / 2
 
       // Curved path if y differs
       if (Math.abs(fy - ty) > 10) {

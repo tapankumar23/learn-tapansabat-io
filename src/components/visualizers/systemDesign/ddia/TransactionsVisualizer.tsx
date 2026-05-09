@@ -101,7 +101,6 @@ export function TransactionsVisualizer(_props: VisualizerProps) {
     const VIOLET = '#a78bfa'
     const DANGER = '#f87171'
     const GREEN = '#3fb950'
-    const MUTED = '#8b949e'
     const BORDER = '#30363d'
 
     const txAX = 80, txBX = W - 80

@@ -44,7 +44,6 @@ export function ReliabilityScalabilityVisualizer(_props: VisualizerProps) {
     const frame = FRAMES[step] ?? FRAMES[0]
 
     // Colors
-    const BG_CARD = '#161b22'
     const BORDER = COLORS.BORDER
     const ACCENT = COLORS.BLUE
     const MUTED = COLORS.MUTED
@@ -161,7 +160,7 @@ export function ReliabilityScalabilityVisualizer(_props: VisualizerProps) {
         .attr('cx', clientX + 26).attr('cy', clientY).attr('r', 5)
         .attr('fill', ACCENT).attr('opacity', 0.9)
     } else if (frame.dotPhase === 'replicate') {
-      servers.forEach((s) => {
+      servers.forEach((_s) => {
         svg.append('circle')
           .attr('cx', lbX + 26).attr('cy', lbY).attr('r', 4)
           .attr('fill', SUCCESS).attr('opacity', 0.8)

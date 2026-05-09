@@ -1,5 +1,5 @@
 import { describe, it, expectTypeOf } from 'vitest'
-import type { Lesson, Track, Section, KeyConcept, CodeSnippet } from './types'
+import type { Lesson, Track } from './types'
 
 describe('Lesson type', () => {
   it('accepts a valid lesson object', () => {

@@ -117,7 +117,6 @@ export function GraphsBfsDfsVisualizer(_props: VisualizerProps) {
     svg.selectAll('*').remove()
 
     const cur = steps[step]
-    const visited = new Set(cur.visited)
     const structSet = new Set(cur.struct)
 
     // edges

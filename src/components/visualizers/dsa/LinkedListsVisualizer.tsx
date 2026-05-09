@@ -83,7 +83,6 @@ function buildDetectSteps(): LLStep[] {
   // Simulate Floyd's on a list that has a cycle: 1->2->3->4->5->3
   const steps: LLStep[] = []
   const nodes = [1, 2, 3, 4, 5]
-  const n = nodes.length
 
   // cycle: node[4].next = node[2]
   const cycleTarget = 2

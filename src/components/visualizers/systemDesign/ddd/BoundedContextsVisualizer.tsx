@@ -14,7 +14,6 @@ import { COLORS } from './dddUtils'
 
 const BG = COLORS.BG
 const BG_CARD = COLORS.BG_CARD
-const BORDER = COLORS.BORDER
 const TEXT = COLORS.TEXT
 const MUTED = COLORS.MUTED
 const ACCENT = COLORS.GOLD

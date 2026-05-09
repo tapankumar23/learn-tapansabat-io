@@ -5,7 +5,7 @@ import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
 import { COLORS } from './sdiUtils'
 
-const { CARD, BORDER, MUTED, ACCENT, SUCCESS, WARN, RED } = COLORS
+const { MUTED, ACCENT, SUCCESS, WARN } = COLORS
 
 interface CAPStep {
   label: string

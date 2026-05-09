@@ -35,7 +35,7 @@ const BTREE_DESCRIPTIONS: Record<number, string> = {
   3: 'Leaf page updated in-place. B-tree: good read perf, random I/O on write.',
 }
 
-function drawLSM(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, H: number, step: number) {
+function drawLSM(svg: d3.Selection<SVGSVGElement, unknown, null, undefined>, W: number, _H: number, step: number) {
   const ORANGE = COLORS.ORANGE
   const BLUE = COLORS.BLUE
   const AMBER = COLORS.AMBER

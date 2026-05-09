@@ -5,7 +5,7 @@ import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
 import { COLORS } from './sdiUtils'
 
-const { CARD, BORDER, TEXT, MUTED, ACCENT, SUCCESS, WARN, RED } = COLORS
+const { CARD, BORDER, TEXT, MUTED, ACCENT, SUCCESS, WARN } = COLORS
 
 interface LeaderboardEntry {
   rank: number
@@ -80,7 +80,6 @@ const STEPS: LeaderboardStep[] = [
   },
 ]
 
-const RANK_COLORS = [WARN, MUTED, MUTED, ACCENT, MUTED]
 
 function drawLeaderboard(
   svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
@@ -88,7 +87,6 @@ function drawLeaderboard(
   step: LeaderboardStep,
 ) {
   svg.selectAll('*').remove()
-  const H = 200
 
   // Operation pill
   if (step.operation) {

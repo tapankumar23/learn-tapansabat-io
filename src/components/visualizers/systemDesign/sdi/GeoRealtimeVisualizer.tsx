@@ -47,8 +47,8 @@ function drawGeohash(
       const cy = mapY + r * cellH
 
       // Highlight region based on step
-      let fill = CARD
-      let stroke = BORDER
+      let fill: string = CARD
+      let stroke: string = BORDER
       let opacity = 1
 
       if (step.highlightCell === '9q8y-neighbors') {

@@ -54,7 +54,6 @@ export function ReplicationVisualizer(_props: VisualizerProps) {
     const frame = FRAMES[step] ?? FRAMES[0]
 
     const ACCENT = COLORS.BLUE
-    const GREEN = COLORS.GREEN
     const DANGER = COLORS.DANGER
     const MUTED = COLORS.MUTED
     const AMBER = COLORS.AMBER
@@ -89,7 +88,6 @@ export function ReplicationVisualizer(_props: VisualizerProps) {
 
     // Leader
     const leaderFault = frame.leaderFault
-    const isNewLeader = !leaderFault && frame.newLeaderIdx === -1 && !frame.leaderFault
     const leaderColor = leaderFault ? DANGER : (frame.newLeaderIdx >= 0 ? MUTED : ACCENT)
     svg.append('rect').attr('x', leaderX - 38).attr('y', leaderY - 20).attr('width', 76).attr('height', 40)
       .attr('rx', 6)

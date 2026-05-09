@@ -159,7 +159,6 @@ export function DynamicProgrammingVisualizer(_props: VisualizerProps) {
     svg.selectAll('*').remove()
 
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
-    const H = 170
     const cur = steps[step]
     const { rowLabels, colLabels, is1D } = patternResult
 
