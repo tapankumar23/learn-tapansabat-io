@@ -3,15 +3,9 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS, appendArrowMarker } from './sdiUtils'
 
-const CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#58a6ff'
-const SUCCESS = '#3fb950'
-const WARN = '#f59e0b'
-const RED = '#f87171'
+const { CARD, BORDER, MUTED, ACCENT, SUCCESS, WARN, RED } = COLORS
 
 interface CDNStep {
   label: string
@@ -45,17 +39,10 @@ function drawCDN(
     origin: { x: W * 0.88, y: H * 0.5, label: 'Origin\nServer', color: MUTED },
   }
 
-  // Defs for arrows
-  const defs = svg.append('defs')
-  const makeMarker = (id: string, color: string) => {
-    const m = defs.append('marker').attr('id', id).attr('markerWidth', 8).attr('markerHeight', 8)
-      .attr('refX', 6).attr('refY', 3).attr('orient', 'auto')
-    m.append('path').attr('d', 'M0,0 L0,6 L8,3 z').attr('fill', color)
-  }
-  makeMarker('arr-accent', ACCENT)
-  makeMarker('arr-success', SUCCESS)
-  makeMarker('arr-warn', WARN)
-  makeMarker('arr-muted', BORDER)
+  appendArrowMarker(svg, 'arr-accent', ACCENT)
+  appendArrowMarker(svg, 'arr-success', SUCCESS)
+  appendArrowMarker(svg, 'arr-warn', WARN)
+  appendArrowMarker(svg, 'arr-muted', BORDER)
 
   // Draw edge connections
   const edgeDefs = [
@@ -116,6 +103,7 @@ export function VideoObjectStorageVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
     const svg = d3.select(svgRef.current).attr('height', 200)
     drawCDN(svg, W, STEPS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   const cur = STEPS[step]

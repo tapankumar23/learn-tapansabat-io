@@ -3,14 +3,9 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS, appendArrowMarker } from './sdiUtils'
 
-const CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#58a6ff'
-const SUCCESS = '#3fb950'
-const WARN = '#f59e0b'
+const { CARD, BORDER, MUTED, ACCENT, SUCCESS, WARN } = COLORS
 
 interface FlowStep {
   label: string
@@ -54,20 +49,14 @@ function drawFramework(
   svg.selectAll('*').remove()
   const H = 200
 
-  // Arrow defs
-  const defs = svg.append('defs')
-  const makeMarker = (id: string, color: string) => {
-    const m = defs.append('marker').attr('id', id).attr('markerWidth', 7).attr('markerHeight', 7)
-      .attr('refX', 6).attr('refY', 3).attr('orient', 'auto')
-    m.append('path').attr('d', 'M0,0 L0,6 L7,3 z').attr('fill', color)
-  }
-  makeMarker('arr-active', ACCENT)
-  makeMarker('arr-dim', BORDER)
+  appendArrowMarker(svg, 'arr-active', ACCENT)
+  appendArrowMarker(svg, 'arr-dim', BORDER)
 
   // Edges
   FRAMEWORK_EDGES.forEach((e) => {
-    const from = FRAMEWORK_NODES.find((n) => n.id === e.from)!
-    const to = FRAMEWORK_NODES.find((n) => n.id === e.to)!
+    const from = FRAMEWORK_NODES.find((n) => n.id === e.from)
+    const to = FRAMEWORK_NODES.find((n) => n.id === e.to)
+    if (!from || !to) return
     const active = step.activeNodes.includes(e.from) && step.activeNodes.includes(e.to)
     svg.append('line')
       .attr('x1', from.x * W).attr('y1', from.y * H)
@@ -107,6 +96,7 @@ export function InterviewFoundationsVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
     const svg = d3.select(svgRef.current).attr('height', 200)
     drawFramework(svg, W, STEPS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   const cur = STEPS[step]

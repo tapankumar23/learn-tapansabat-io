@@ -3,15 +3,9 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './sdiUtils'
 
-const BG = '#0d1117'
-const CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#58a6ff'
-const SUCCESS = '#3fb950'
-const WARN = '#f59e0b'
+const { CARD, BORDER, TEXT, MUTED, ACCENT, SUCCESS, WARN } = COLORS
 
 interface ScalingStep {
   label: string
@@ -117,13 +111,14 @@ export function ScalingFundamentalsVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
     const svg = d3.select(svgRef.current).attr('height', 200)
     drawDiagram(svg, W, STEPS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   const cur = STEPS[step]
 
   return (
     <div className="mt-4 bg-bg-card border border-border rounded-xl p-4">
-      <div className="mb-2 text-xs font-mono" style={{ color: BG === BG ? ACCENT : ACCENT }}>
+      <div className="mb-2 text-xs font-mono">
         <span style={{ color: ACCENT }}>{cur.label}</span>
         <span style={{ color: MUTED }} className="ml-3">{cur.description}</span>
       </div>

@@ -3,15 +3,9 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS, appendArrowMarker } from './sdiUtils'
 
-const CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#58a6ff'
-const SUCCESS = '#3fb950'
-const WARN = '#f59e0b'
-const RED = '#f87171'
+const { CARD, BORDER, MUTED, ACCENT, SUCCESS, WARN } = COLORS
 
 type FanoutMode = 'write' | 'read'
 
@@ -58,11 +52,19 @@ function drawFanout(
       { from: 'fanout', to: 'dave', idx: 3 },
     ]
 
-    const pos = (id: string) => nodes.find((n) => n.id === id)!
+    const pos = (id: string) => {
+      const node = nodes.find((n) => n.id === id)
+      if (!node) return null
+      return node
+    }
+
+    appendArrowMarker(svg, 'arrow-warn', WARN)
+    appendArrowMarker(svg, 'arrow-muted', BORDER)
 
     edges.forEach((e) => {
       const from = pos(e.from)
       const to = pos(e.to)
+      if (!from || !to) return
       const active = step.activeEdges.includes(e.idx)
       svg.append('line')
         .attr('x1', from.x * W).attr('y1', from.y * H)
@@ -70,16 +72,6 @@ function drawFanout(
         .attr('stroke', active ? WARN : BORDER).attr('stroke-width', active ? 2 : 1)
         .attr('marker-end', active ? 'url(#arrow-warn)' : 'url(#arrow-muted)')
     })
-
-    // Arrow defs
-    const defs = svg.append('defs')
-    const makeMarker = (id: string, color: string) => {
-      const m = defs.append('marker').attr('id', id).attr('markerWidth', 8).attr('markerHeight', 8)
-        .attr('refX', 6).attr('refY', 3).attr('orient', 'auto')
-      m.append('path').attr('d', 'M0,0 L0,6 L8,3 z').attr('fill', color)
-    }
-    makeMarker('arrow-warn', WARN)
-    makeMarker('arrow-muted', BORDER)
 
     nodes.forEach((n) => {
       const lines = n.label.split('\n')
@@ -112,20 +104,19 @@ function drawFanout(
       { from: 'fetch', to: 'dave', idx: 7 },
     ]
 
-    const defs = svg.append('defs')
-    const makeMarker = (id: string, color: string) => {
-      const m = defs.append('marker').attr('id', id).attr('markerWidth', 8).attr('markerHeight', 8)
-        .attr('refX', 6).attr('refY', 3).attr('orient', 'auto')
-      m.append('path').attr('d', 'M0,0 L0,6 L8,3 z').attr('fill', color)
-    }
-    makeMarker('arrow-success', SUCCESS)
-    makeMarker('arrow-muted2', BORDER)
+    appendArrowMarker(svg, 'arrow-success', SUCCESS)
+    appendArrowMarker(svg, 'arrow-muted2', BORDER)
 
-    const pos = (id: string) => nodes.find((n) => n.id === id)!
+    const pos = (id: string) => {
+      const node = nodes.find((n) => n.id === id)
+      if (!node) return null
+      return node
+    }
 
     edges.forEach((e) => {
       const from = pos(e.from)
       const to = pos(e.to)
+      if (!from || !to) return
       const active = step.activeEdges.includes(e.idx)
       svg.append('line')
         .attr('x1', from.x * W).attr('y1', from.y * H)
@@ -159,6 +150,7 @@ export function FeedsMessagingVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
     const svg = d3.select(svgRef.current).attr('height', 200)
     drawFanout(svg, W, STEPS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   const cur = STEPS[step]

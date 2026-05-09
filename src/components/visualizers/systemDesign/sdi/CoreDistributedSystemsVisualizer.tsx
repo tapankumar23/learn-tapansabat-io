@@ -3,15 +3,9 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './sdiUtils'
 
-const CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#58a6ff'
-const SUCCESS = '#3fb950'
-const WARN = '#f59e0b'
-const RED = '#f87171'
+const { CARD, BORDER, MUTED, ACCENT, SUCCESS, WARN, RED } = COLORS
 
 interface CAPStep {
   label: string
@@ -100,6 +94,7 @@ export function CoreDistributedSystemsVisualizer(_props: VisualizerProps) {
     const W = svgRef.current.parentElement?.offsetWidth ?? 600
     const svg = d3.select(svgRef.current).attr('height', 200)
     drawCAP(svg, W, STEPS[step])
+    return () => { d3.select(svgRef.current!).selectAll('*').remove() }
   }, [step])
 
   const cur = STEPS[step]
