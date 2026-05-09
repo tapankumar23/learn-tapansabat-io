@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './dddUtils'
 
 // Steps:
 // 0 – Strategic vs Tactical DDD
@@ -11,16 +12,16 @@ import type { VisualizerProps } from '../../visualizerRegistry'
 // 3 – Repository: domain interface → infra adapter
 // 4 – Real-world e-commerce chain (Catalog→Order→Payment→Customer)
 
-const BG = '#0d1117'
-const BG_CARD = '#161b22'
-const MUTED = '#8b949e'
-const TEXT = '#e6edf3'
+const BG = COLORS.BG
+const BG_CARD = COLORS.BG_CARD
+const MUTED = COLORS.MUTED
+const TEXT = COLORS.TEXT
 const ACCENT = '#f472b6'
-const BLUE = '#60a5fa'
-const GREEN = '#4ade80'
-const ORANGE = '#fb923c'
-const GOLD = '#f59e0b'
-const VIOLET = '#a78bfa'
+const BLUE = COLORS.BLUE
+const GREEN = COLORS.GREEN
+const ORANGE = COLORS.ORANGE
+const GOLD = COLORS.GOLD
+const VIOLET = COLORS.VIOLET
 
 export function DddInPracticeVisualizer(_props: VisualizerProps) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -119,9 +120,9 @@ export function DddInPracticeVisualizer(_props: VisualizerProps) {
         { label: 'Customer',color: GREEN,  cx: 610 * s },
       ]
       contexts.forEach(c => box(c.cx, H / 2, 140 * s, 80, c.label, '', c.color))
-      arrow(170 * s, H / 2, 200 * s, H / 2, '#30363d')
-      arrow(340 * s, H / 2, 370 * s, H / 2, '#30363d')
-      arrow(510 * s, H / 2, 540 * s, H / 2, '#30363d')
+      arrow(170 * s, H / 2, 200 * s, H / 2, COLORS.BORDER)
+      arrow(340 * s, H / 2, 370 * s, H / 2, COLORS.BORDER)
+      arrow(510 * s, H / 2, 540 * s, H / 2, COLORS.BORDER)
       lbl(W / 2, H / 2 + 70, 'OrderPlaced → PaymentCaptured → LoyaltyUpdated', VIOLET)
       lbl(W / 2, H - 14, 'Business flow spans many contexts through event-driven contracts.', MUTED)
     }

@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './dddUtils'
 
 // Steps:
 // 0 – Hexagonal architecture: domain at center, ports/adapters around
@@ -11,15 +12,15 @@ import type { VisualizerProps } from '../../visualizerRegistry'
 // 3 – CQRS split: command side vs query side
 // 4 – Event Sourcing: append-only event log vs traditional row
 
-const BG = '#0d1117'
-const BG_CARD = '#161b22'
-const MUTED = '#8b949e'
-const TEXT = '#e6edf3'
+const BG = COLORS.BG
+const BG_CARD = COLORS.BG_CARD
+const MUTED = COLORS.MUTED
+const TEXT = COLORS.TEXT
 const ACCENT = '#38bdf8'
-const BLUE = '#60a5fa'
-const GREEN = '#4ade80'
-const ORANGE = '#fb923c'
-const VIOLET = '#a78bfa'
+const BLUE = COLORS.BLUE
+const GREEN = COLORS.GREEN
+const ORANGE = COLORS.ORANGE
+const VIOLET = COLORS.VIOLET
 
 export function ArchitecturalPatternsVisualizer(_props: VisualizerProps) {
   const svgRef = useRef<SVGSVGElement>(null)

@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './dddUtils'
 
 // Steps:
 // 0 – Entity box (Order, id-based identity)
@@ -11,16 +12,16 @@ import type { VisualizerProps } from '../../visualizerRegistry'
 // 3 – Domain Service bridging two aggregates
 // 4 – Factory producing the aggregate
 
-const BG = '#0d1117'
-const BG_CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
+const BG = COLORS.BG
+const BG_CARD = COLORS.BG_CARD
+const BORDER = COLORS.BORDER
+const TEXT = COLORS.TEXT
+const MUTED = COLORS.MUTED
 const ACCENT = '#58a6ff'
 const GREEN = '#3fb950'
-const ORANGE = '#fb923c'
-const VIOLET = '#a78bfa'
-const RED = '#f87171'
+const ORANGE = COLORS.ORANGE
+const VIOLET = COLORS.VIOLET
+const RED = COLORS.RED
 
 export function BuildingBlocksVisualizer(_props: VisualizerProps) {
   const svgRef = useRef<SVGSVGElement>(null)

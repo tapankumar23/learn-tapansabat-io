@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './dddUtils'
 
 // Steps:
 // 0 – What is a domain event? (Aggregate → Event Bus)
@@ -11,15 +12,15 @@ import type { VisualizerProps } from '../../visualizerRegistry'
 // 3 – Aggregate state machine (Draft→Submitted→Paid→Shipped→Delivered)
 // 4 – Eventual consistency window between two contexts
 
-const BG = '#0d1117'
-const BG_CARD = '#161b22'
-const MUTED = '#8b949e'
-const TEXT = '#e6edf3'
-const ACCENT = '#a78bfa'
-const BLUE = '#60a5fa'
-const GREEN = '#4ade80'
-const ORANGE = '#fb923c'
-const GOLD = '#f59e0b'
+const BG = COLORS.BG
+const BG_CARD = COLORS.BG_CARD
+const MUTED = COLORS.MUTED
+const TEXT = COLORS.TEXT
+const ACCENT = COLORS.VIOLET
+const BLUE = COLORS.BLUE
+const GREEN = COLORS.GREEN
+const ORANGE = COLORS.ORANGE
+const GOLD = COLORS.GOLD
 
 export function DomainEventsVisualizer(_props: VisualizerProps) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -88,7 +89,7 @@ export function DomainEventsVisualizer(_props: VisualizerProps) {
     if (step === 2) {
       // Event Storming timeline
       lbl(W / 2, 18, '3.3 — Event Storming: timeline of commands and events', ACCENT)
-      arrow(60 * s, 140, 640 * s, 140, '#30363d')
+      arrow(60 * s, 140, 640 * s, 140, COLORS.BORDER)
       const evts = ['OrderPlaced', 'PaymentReceived', 'OrderShipped', 'Delivered']
       evts.forEach((e, i) => {
         const cx = 115 * s + i * 155 * s

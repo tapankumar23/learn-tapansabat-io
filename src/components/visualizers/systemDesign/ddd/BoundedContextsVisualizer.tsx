@@ -3,6 +3,7 @@ import * as d3 from 'd3'
 import { useAnimationLoop } from '../../useAnimationLoop'
 import { VisualizerControls } from '../../VisualizerControls'
 import type { VisualizerProps } from '../../visualizerRegistry'
+import { COLORS } from './dddUtils'
 
 // Steps:
 // 0 – Ubiquitous language: business ↔ code alignment
@@ -11,16 +12,16 @@ import type { VisualizerProps } from '../../visualizerRegistry'
 // 3 – Context map (Shared Kernel + Customer-Supplier + ACL)
 // 4 – Anti-Corruption Layer: Legacy → ACL → Clean Domain
 
-const BG = '#0d1117'
-const BG_CARD = '#161b22'
-const BORDER = '#30363d'
-const TEXT = '#e6edf3'
-const MUTED = '#8b949e'
-const ACCENT = '#f59e0b'
-const BLUE = '#60a5fa'
-const GREEN = '#4ade80'
-const VIOLET = '#a78bfa'
-const RED = '#f87171'
+const BG = COLORS.BG
+const BG_CARD = COLORS.BG_CARD
+const BORDER = COLORS.BORDER
+const TEXT = COLORS.TEXT
+const MUTED = COLORS.MUTED
+const ACCENT = COLORS.GOLD
+const BLUE = COLORS.BLUE
+const GREEN = COLORS.GREEN
+const VIOLET = COLORS.VIOLET
+const RED = COLORS.RED
 
 export function BoundedContextsVisualizer(_props: VisualizerProps) {
   const svgRef = useRef<SVGSVGElement>(null)
