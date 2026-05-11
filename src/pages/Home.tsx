@@ -1,46 +1,8 @@
 import { Link } from 'react-router-dom'
 import { PageShell } from '../components/layout/PageShell'
 import { Seo } from '../components/seo/Seo'
-import { dsaTrack } from '../data/dsa'
-import { principlesTrack } from '../data/principles'
-import { systemDesignSubTracks } from '../data/systemDesign'
 import { createCollectionPageJsonLd, SITE_DESCRIPTION, SITE_NAME } from '../components/seo/seoUtils'
-
-interface TrackCard {
-  slug: string
-  title: string
-  tagline: string
-  to: string
-  accentColor: string
-  label: string
-}
-
-const tracks: TrackCard[] = [
-  {
-    slug: dsaTrack.slug,
-    title: dsaTrack.title,
-    tagline: dsaTrack.tagline,
-    to: '/dsa',
-    accentColor: 'text-green',
-    label: '21 lessons · Java',
-  },
-  {
-    slug: principlesTrack.slug,
-    title: principlesTrack.title,
-    tagline: principlesTrack.tagline,
-    to: '/principles',
-    accentColor: 'text-accent',
-    label: '7 lessons',
-  },
-  {
-    slug: 'system-design',
-    title: 'System Design',
-    tagline: 'DDIA, System Design Interview, and Domain-Driven Design.',
-    to: '/system-design',
-    accentColor: 'text-accent',
-    label: `${systemDesignSubTracks.reduce((n, t) => n + t.lessons.length, 0)} lessons across 3 sub-tracks`,
-  },
-]
+import { homeTrackCards } from '../data/siteCatalog'
 
 export function Home() {
   const homeDescription =
@@ -50,7 +12,7 @@ export function Home() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     path: '/',
-    items: tracks.map((track) => ({
+    items: homeTrackCards.map((track) => ({
       name: track.title,
       path: track.to,
     })),
@@ -75,7 +37,7 @@ export function Home() {
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12" aria-label="Learning tracks">
-        {tracks.map((track) => (
+        {homeTrackCards.map((track) => (
           <Link
             key={track.slug}
             to={track.to}

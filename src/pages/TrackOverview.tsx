@@ -2,28 +2,15 @@ import { Link } from 'react-router-dom'
 import { PageShell } from '../components/layout/PageShell'
 import { Breadcrumb } from '../components/layout/Breadcrumb'
 import { Seo } from '../components/seo/Seo'
-import { dsaTrack } from '../data/dsa'
-import { principlesTrack } from '../data/principles'
-import { ddiaTrack, sdiTrack, dddTrack } from '../data/systemDesign'
 import type { Track } from '../data/types'
 import { createBreadcrumbJsonLd, createCourseJsonLd } from '../components/seo/seoUtils'
 
-const trackMap: Record<string, { track: Track; basePath: string }> = {
-  dsa: { track: dsaTrack, basePath: '/dsa' },
-  principles: { track: principlesTrack, basePath: '/principles' },
-  ddia: { track: ddiaTrack, basePath: '/system-design/ddia' },
-  sdi: { track: sdiTrack, basePath: '/system-design/sdi' },
-  ddd: { track: dddTrack, basePath: '/system-design/ddd' },
-}
-
 interface TrackOverviewProps {
-  trackSlug: string
+  track: Track
+  basePath: string
 }
 
-export function TrackOverview({ trackSlug }: TrackOverviewProps) {
-  const entry = trackMap[trackSlug]
-  if (!entry) return <PageShell><p className="text-muted">Track not found.</p></PageShell>
-  const { track, basePath } = entry
+export function TrackOverview({ track, basePath }: TrackOverviewProps) {
   const seoDescription = `${track.title}: ${track.tagline} Explore ${track.lessons.length} lessons with practical explanations and guided learning paths.`
   const seoKeywords = [track.title, 'software engineering lessons', ...track.lessons.slice(0, 4).map((lesson) => lesson.title)]
   const seoJsonLd = [
