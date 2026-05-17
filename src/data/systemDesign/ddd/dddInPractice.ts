@@ -56,6 +56,6 @@ export const dddInPractice: Lesson = {
       body: `**Cross-context chain on Place Order.**\n\nA customer places an order — the event chain across bounded contexts:\n\n1. **Order Context**: \`PlaceOrder\` command → validates → \`Order\` aggregate created → \`OrderPlaced\` event published.\n2. **Inventory Context**: subscribes to \`OrderPlaced\` → reserves inventory → publishes \`InventoryReserved\` (or \`InventoryInsufficient\`).\n3. **Payment Context**: subscribes to \`InventoryReserved\` → initiates payment → publishes \`PaymentAuthorized\` (or \`PaymentFailed\`).\n4. **Fulfillment Context**: subscribes to \`PaymentAuthorized\` → creates shipment → publishes \`ShipmentCreated\`.\n5. **Notification Context**: subscribes to \`OrderPlaced\` → sends confirmation email.\n\nBusiness flow spans many contexts through event-driven contracts. Each context is autonomous — failure in one does not cascade synchronously to others.`,
     },
   ],
-  prevLesson: 'ddd-architectural-patterns',
-  nextLesson: 'ddd-building-blocks',
+  prevLesson: 'ddd-large-scale-structure',
+  nextLesson: 'ddd-knowledge-crunching',
 }

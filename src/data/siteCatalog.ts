@@ -57,7 +57,7 @@ export const systemDesignTrackCards: SystemDesignTrackCard[] = [
   {
     slug: 'ddd',
     title: 'Domain-Driven Design',
-    tagline: 'Tactical patterns and strategic patterns for aligning software with business domains.',
-    lessonsCount: 5,
+    tagline: 'Complete coverage of Eric Evans\' Blue Book — tactical patterns, strategic design, distillation, and large-scale structure.',
+    lessonsCount: 10,
   },
 ]

@@ -60,6 +60,6 @@ export const buildingBlocks: Lesson = {
       body: `**Encapsulate complex construction.**\n\nCreating a complex aggregate often involves business rules: an \`Order\` can only be created for an active customer, with at least one valid \`OrderLine\`, with a verified shipping address.\n\nA Factory encapsulates this construction logic and ensures the aggregate is created in a valid state. It may be a static factory method on the aggregate root, a separate Factory class, or a Domain Service that also handles persistence.\n\nThe goal: callers cannot create an aggregate in an invalid state. All invariants are enforced at construction time.`,
     },
   ],
-  prevLesson: 'ddd-in-practice',
+  prevLesson: 'ddd-knowledge-crunching',
   nextLesson: 'ddd-bounded-contexts',
 }

@@ -55,10 +55,15 @@ const registry = new Map<string, LazyComponent>([
   ['FinancialSystemsVisualizer', lazy(() => import('./systemDesign/sdi/FinancialSystemsVisualizer').then(m => ({ default: m.FinancialSystemsVisualizer })))],
   ['InterviewFoundationsVisualizer', lazy(() => import('./systemDesign/sdi/InterviewFoundationsVisualizer').then(m => ({ default: m.InterviewFoundationsVisualizer })))],
   ['EmailLeaderboardVisualizer', lazy(() => import('./systemDesign/sdi/EmailLeaderboardVisualizer').then(m => ({ default: m.EmailLeaderboardVisualizer })))],
+  ['KnowledgeCrunchingVisualizer', lazy(() => import('./systemDesign/ddd/KnowledgeCrunchingVisualizer').then(m => ({ default: m.KnowledgeCrunchingVisualizer })))],
   ['BuildingBlocksVisualizer', lazy(() => import('./systemDesign/ddd/BuildingBlocksVisualizer').then(m => ({ default: m.BuildingBlocksVisualizer })))],
   ['BoundedContextsVisualizer', lazy(() => import('./systemDesign/ddd/BoundedContextsVisualizer').then(m => ({ default: m.BoundedContextsVisualizer })))],
   ['DomainEventsVisualizer', lazy(() => import('./systemDesign/ddd/DomainEventsVisualizer').then(m => ({ default: m.DomainEventsVisualizer })))],
+  ['ImplicitConceptsVisualizer', lazy(() => import('./systemDesign/ddd/ImplicitConceptsVisualizer').then(m => ({ default: m.ImplicitConceptsVisualizer })))],
+  ['SuppleDesignVisualizer', lazy(() => import('./systemDesign/ddd/SuppleDesignVisualizer').then(m => ({ default: m.SuppleDesignVisualizer })))],
   ['ArchitecturalPatternsVisualizer', lazy(() => import('./systemDesign/ddd/ArchitecturalPatternsVisualizer').then(m => ({ default: m.ArchitecturalPatternsVisualizer })))],
+  ['DistillationVisualizer', lazy(() => import('./systemDesign/ddd/DistillationVisualizer').then(m => ({ default: m.DistillationVisualizer })))],
+  ['LargeScaleStructureVisualizer', lazy(() => import('./systemDesign/ddd/LargeScaleStructureVisualizer').then(m => ({ default: m.LargeScaleStructureVisualizer })))],
   ['DddInPracticeVisualizer', lazy(() => import('./systemDesign/ddd/DddInPracticeVisualizer').then(m => ({ default: m.DddInPracticeVisualizer })))],
 ])
 

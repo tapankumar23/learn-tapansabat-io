@@ -60,6 +60,6 @@ export const architecturalPatterns: Lesson = {
       body: `**Checkpoint event streams.**\n\nFor long-lived aggregates with thousands of events, replaying the entire event log on every load is expensive. Snapshots solve this: periodically capture the current state of the aggregate and store it as a checkpoint.\n\nLoad process with snapshots:\n1. Load the most recent snapshot for the aggregate.\n2. Load only events *after* the snapshot's sequence number.\n3. Apply those events to the snapshotted state.\n\nSnapshots reduce replay time from O(N events) to O(N events since last snapshot). Snapshots are generated asynchronously and are an optimization — correctness is still guaranteed by the event log alone.\n\nSnapshots reduce replay time in long-running event streams.`,
     },
   ],
-  prevLesson: 'ddd-domain-events',
-  nextLesson: 'ddd-in-practice',
+  prevLesson: 'ddd-supple-design',
+  nextLesson: 'ddd-distillation',
 }

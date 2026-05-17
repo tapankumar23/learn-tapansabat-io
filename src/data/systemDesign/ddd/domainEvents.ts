@@ -53,5 +53,5 @@ export const domainEvents: Lesson = {
     },
   ],
   prevLesson: 'ddd-bounded-contexts',
-  nextLesson: 'ddd-architectural-patterns',
+  nextLesson: 'ddd-implicit-concepts',
 }
